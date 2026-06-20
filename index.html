@@ -32,7 +32,7 @@
   --green-bg: #f0f7f0;
   --blue-bg:  #f0f2fc;
   --max-w:    720px;
-  --max-w-wide: 900px;
+  --max-w-wide: 920px;
 }
 
 html { scroll-behavior: smooth; }
@@ -46,189 +46,166 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* ── TYPOGRAPHY ── */
-h1, h2, h3, .label, nav, .meta, .chart-title, .proof-title, .card-label {
-  font-family: 'Inter', system-ui, sans-serif;
-}
+h1, h2, h3, nav, .meta, .chart-title, .proof-title, .sec-label, .sec-title,
+.hero-type, .nav-brand, .author-block, .abstract-label, .card-title, .proof-title,
+.spectrum-card-title, .leg-item { font-family: 'Inter', system-ui, sans-serif; }
+
 h1 { font-size: clamp(1.9rem, 4.5vw, 2.7rem); font-weight: 600; line-height: 1.18; letter-spacing: -.02em; color: var(--text); }
-h2 { font-size: 1.15rem; font-weight: 600; letter-spacing: -.01em; color: var(--text); margin-bottom: 1.4rem; text-transform: uppercase; font-size: .78rem; letter-spacing: .1em; color: var(--lighter); }
-h3 { font-family: 'Inter', sans-serif; font-size: 1rem; font-weight: 600; color: var(--text); margin-bottom: .4rem; }
 p  { color: var(--muted); max-width: var(--max-w); }
 em { font-style: italic; color: var(--text); }
 strong { font-weight: 600; color: var(--text); }
 
-/* ── LAYOUT ── */
-.container { max-width: var(--max-w); margin: 0 auto; padding: 0 1.5rem; }
+.container      { max-width: var(--max-w);      margin: 0 auto; padding: 0 1.5rem; }
 .container-wide { max-width: var(--max-w-wide); margin: 0 auto; padding: 0 1.5rem; }
 section { padding: 4.5rem 0; border-top: 1px solid var(--border); }
 section:first-of-type { border-top: none; }
 
-/* ── SCROLL ANIMATIONS ── */
 .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
 .reveal.in { opacity: 1; transform: none; }
 
-/* ── NAV ── */
+/* NAV */
 nav {
   position: fixed; top: 0; left: 0; right: 0; z-index: 100;
   background: rgba(247,246,243,.94); backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
-  display: flex; align-items: center; gap: 0; padding: 0 1.5rem; height: 48px;
+  display: flex; align-items: center; padding: 0 1.5rem; height: 48px;
 }
 .nav-brand { font-weight: 600; font-size: .82rem; color: var(--text); margin-right: auto; letter-spacing: -.01em; }
 nav a { font-size: .75rem; color: var(--lighter); text-decoration: none; font-weight: 500;
         padding: 0 .85rem; height: 48px; display: flex; align-items: center;
         border-left: 1px solid var(--border); transition: color .15s; letter-spacing: .02em; }
 nav a:hover { color: var(--accent); }
-@media (max-width: 580px) { nav a { display: none; } }
+@media (max-width: 600px) { nav a { display: none; } }
 
-/* ── HERO ── */
-#hero {
-  padding: 9rem 0 5.5rem;
-  border-top: none;
-}
-.hero-type { font-family: 'Inter', sans-serif; font-size: .72rem; font-weight: 600;
-             letter-spacing: .12em; text-transform: uppercase; color: var(--accent);
-             margin-bottom: 1.6rem; }
-.hero-title { margin-bottom: 1.2rem; }
-.hero-subtitle { font-size: 1.22rem; color: var(--muted); font-style: italic; max-width: 54ch; margin-bottom: 2.4rem; line-height: 1.55; }
-.authors-row { display: flex; flex-wrap: wrap; gap: .15rem 0; margin-bottom: 2.8rem; }
-.author-block { font-family: 'Inter', sans-serif; font-size: .84rem; }
-.author-name { font-weight: 600; color: var(--text); }
-.author-aff  { color: var(--lighter); font-size: .78rem; }
-.author-sep  { color: var(--border); margin: 0 1rem; align-self: center; }
+/* HERO */
+#hero { padding: 9rem 0 5.5rem; border-top: none; }
+.hero-type { font-size: .72rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+             color: var(--accent); margin-bottom: 1.6rem; }
+.hero-subtitle { font-size: 1.22rem; color: var(--muted); font-style: italic; max-width: 54ch;
+                 margin: 1rem 0 2.4rem; line-height: 1.55; font-family: 'EB Garamond', serif; }
+.authors-row { display: flex; flex-wrap: wrap; gap: .4rem 0; margin-bottom: 2.8rem; }
+.author-block { font-size: .84rem; }
+.author-name  { font-weight: 600; color: var(--text); }
+.author-aff   { color: var(--lighter); font-size: .78rem; }
+.author-sep   { color: var(--border); margin: 0 1.2rem; align-self: flex-start; padding-top: .1rem; }
 
-/* Abstract box */
 .abstract-box {
-  border-left: 2px solid var(--accent);
-  padding: 1.4rem 1.6rem;
-  background: var(--bg-card);
-  border-radius: 0 6px 6px 0;
-  max-width: var(--max-w);
+  border-left: 2px solid var(--accent); padding: 1.4rem 1.6rem;
+  background: var(--bg-card); border-radius: 0 6px 6px 0; max-width: var(--max-w);
 }
-.abstract-box .abstract-label {
-  font-family: 'Inter', sans-serif; font-size: .7rem; font-weight: 600;
-  letter-spacing: .1em; text-transform: uppercase; color: var(--accent);
-  margin-bottom: .7rem;
-}
+.abstract-label { font-size: .7rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+                  color: var(--accent); margin-bottom: .7rem; }
 .abstract-box p { font-size: 1rem; line-height: 1.72; color: var(--muted); max-width: 100%; }
 
-/* ── SECTION HEADING ── */
-.sec-label { font-family: 'Inter', sans-serif; font-size: .7rem; font-weight: 600;
-             letter-spacing: .12em; text-transform: uppercase; color: var(--lighter);
-             margin-bottom: 1rem; }
-.sec-title { font-family: 'Inter', sans-serif; font-size: 1.35rem; font-weight: 600;
-             letter-spacing: -.02em; color: var(--text); margin-bottom: 1.2rem; line-height: 1.3; }
+/* SECTION HEADINGS */
+.sec-label { font-size: .7rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+             color: var(--lighter); margin-bottom: 1rem; }
+.sec-title { font-size: 1.35rem; font-weight: 600; letter-spacing: -.02em; color: var(--text);
+             margin-bottom: 1.2rem; line-height: 1.3; }
 
-/* ── INLINE TAGS ── */
+/* INLINE TAGS */
 .tag { display: inline-block; border-radius: 3px; padding: .08em .38em;
        font-family: 'Inter', sans-serif; font-size: .8em; font-weight: 600; }
 .tag-d { background: var(--red-bg);   color: var(--red);   }
 .tag-b { background: var(--green-bg); color: var(--green); }
 .tag-c { background: var(--blue-bg);  color: var(--blue);  }
 
-/* ── METABOLIC SPECTRUM ── */
+/* BRAIN INSPIRATION */
+.brain-card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: 10px; padding: 1.8rem 1.6rem 1.4rem; margin-top: 2rem; overflow-x: auto;
+}
+#brain-svg { display: block; margin: 0 auto; min-width: 480px; }
+.brain-caption { font-family: 'Inter', sans-serif; font-size: .77rem; color: var(--lighter);
+                 text-align: center; margin-top: 1.2rem; }
+
+/* SPECTRUM */
 .spectrum-card {
   background: var(--bg-card); border: 1px solid var(--border);
-  border-radius: 10px; padding: 2rem 1.8rem 1.6rem;
-  margin-top: 2rem;
+  border-radius: 10px; padding: 2rem 1.8rem 1.6rem; margin-top: 2rem;
 }
-.spectrum-card-title { font-family: 'Inter', sans-serif; font-size: .85rem; font-weight: 600;
-                        color: var(--text); margin-bottom: 1.6rem; text-align: center; letter-spacing: -.01em; }
+.spectrum-card-title { font-size: .85rem; font-weight: 600; color: var(--text);
+                        margin-bottom: 1.6rem; text-align: center; letter-spacing: -.01em; }
 #spectrum-svg { width: 100%; display: block; }
-.spectrum-legend { display: flex; flex-wrap: wrap; gap: .6rem 1.8rem;
-                   margin-top: 1.2rem; justify-content: center; }
-.leg-item { display: flex; align-items: center; gap: .4rem;
-            font-family: 'Inter', sans-serif; font-size: .77rem; color: var(--muted); }
-.leg-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+.spectrum-legend { display: flex; flex-wrap: wrap; gap: .6rem 1.8rem; margin-top: 1.2rem; justify-content: center; }
+.leg-item { display: flex; align-items: center; gap: .4rem; font-size: .77rem; color: var(--muted); }
+.leg-dot  { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
 
-/* Tooltip */
 #tip {
   position: fixed; background: #111; color: #f5f5f3;
   padding: .55rem .85rem; border-radius: 6px; font-family: 'Inter', sans-serif;
-  font-size: .77rem; line-height: 1.5; max-width: 210px;
+  font-size: .77rem; line-height: 1.5; max-width: 220px;
   pointer-events: none; z-index: 999; display: none;
   box-shadow: 0 4px 20px rgba(0,0,0,.18);
 }
 
-/* ── ARCHITECTURE SVG ── */
+/* ARCHITECTURE */
 .arch-scroll { overflow-x: auto; margin: 2rem 0 .5rem; padding-bottom: .5rem; }
 #arch-svg { display: block; margin: 0 auto; }
-
 @keyframes dash-flow { to { stroke-dashoffset: -40; } }
 .adash { animation: dash-flow 1.6s linear infinite; }
 
-/* ── PROOF BOX ── */
+/* PROOF BOX */
 .proof-box {
   background: var(--bg-card); border: 1px solid var(--border);
-  border-radius: 10px; padding: 1.8rem 2rem; margin-top: 2rem;
-  position: relative;
+  border-radius: 10px; padding: 1.8rem 2rem; margin-top: 2rem; position: relative;
 }
 .proof-box::before {
   content: ''; position: absolute; left: 0; top: 0; bottom: 0;
   width: 3px; background: var(--blue); border-radius: 3px 0 0 3px;
 }
-.proof-title { font-family: 'Inter', sans-serif; font-size: .7rem; font-weight: 600;
-               letter-spacing: .1em; text-transform: uppercase; color: var(--blue);
-               margin-bottom: .9rem; }
+.proof-title { font-size: .7rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+               color: var(--blue); margin-bottom: .9rem; }
 .proof-body { font-size: 1rem; color: var(--muted); line-height: 1.7; }
-.proof-eq { margin: 1.1rem 0; text-align: center; font-size: 1.05rem; }
+.proof-eq   { margin: 1.1rem 0; text-align: center; font-size: 1.05rem; }
 .proof-note { margin-top: 1.1rem; padding-top: .9rem; border-top: 1px solid var(--border);
               font-size: .9rem; color: var(--muted); }
 
-/* ── CHARTS ── */
-.chart-card {
-  background: var(--bg-card); border: 1px solid var(--border);
-  border-radius: 10px; padding: 1.8rem; margin-top: 2rem;
-}
-.chart-title { font-family: 'Inter', sans-serif; font-size: .88rem; font-weight: 600;
-               color: var(--text); text-align: center; margin-bottom: 1.4rem; line-height: 1.4; }
+/* CHARTS */
+.chart-card { background: var(--bg-card); border: 1px solid var(--border);
+              border-radius: 10px; padding: 1.8rem; margin-top: 2rem; }
+.chart-title { font-size: .88rem; font-weight: 600; color: var(--text);
+               text-align: center; margin-bottom: 1.4rem; line-height: 1.4; }
 .chart-inner { max-width: 500px; margin: 0 auto; }
-.chart-note { margin-top: 1.3rem; font-size: .93rem; color: var(--muted);
-              border-top: 1px solid var(--border); padding-top: 1rem; }
+.chart-note  { margin-top: 1.3rem; font-size: .93rem; color: var(--muted);
+               border-top: 1px solid var(--border); padding-top: 1rem; }
 .chart-note p { font-size: .93rem; margin-bottom: .35rem; max-width: 100%; }
 
-/* ── CARDS ── */
+/* CARDS */
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.2rem; margin-top: 2rem; }
-.card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 1.4rem 1.3rem; }
-.card-icon { font-size: 1.4rem; margin-bottom: .7rem; }
-.card-title { font-family: 'Inter', sans-serif; font-size: .9rem; font-weight: 600; color: var(--text); margin-bottom: .4rem; }
-.card p { font-size: .93rem; max-width: 100%; }
+.card  { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 1.4rem 1.3rem; }
+.card-icon  { font-size: 1.4rem; margin-bottom: .7rem; }
+.card-title { font-size: .9rem; font-weight: 600; color: var(--text); margin-bottom: .4rem; }
+.card p     { font-size: .93rem; max-width: 100%; }
 
-/* ── CONCLUSION ── */
+/* CONCLUSION */
 .conclusion-text { font-size: 1.08rem; line-height: 1.8; color: var(--muted); max-width: var(--max-w); }
 .stat-pill { display: inline-block; background: var(--bg-card); border: 1px solid var(--border);
              border-radius: 100px; padding: .15em .7em; font-family: 'Inter', sans-serif;
              font-size: .8em; font-weight: 600; color: var(--text); }
 
-/* ── LIMITATIONS ── */
-details.limits {
-  border: 1px solid var(--border); border-radius: 10px;
-  overflow: hidden; margin-top: 1.5rem; background: var(--bg-card);
-}
-details.limits summary {
-  padding: 1rem 1.3rem; cursor: pointer; font-family: 'Inter', sans-serif;
-  font-weight: 600; font-size: .9rem; color: var(--text);
-  list-style: none; display: flex; justify-content: space-between; align-items: center;
-  user-select: none;
-}
+/* LIMITATIONS */
+details.limits { border: 1px solid var(--border); border-radius: 10px; overflow: hidden;
+                 margin-top: 1.5rem; background: var(--bg-card); }
+details.limits summary { padding: 1rem 1.3rem; cursor: pointer; font-family: 'Inter', sans-serif;
+                          font-weight: 600; font-size: .9rem; color: var(--text);
+                          list-style: none; display: flex; justify-content: space-between; align-items: center; user-select: none; }
 details.limits summary::-webkit-details-marker { display: none; }
 details.limits summary::after { content: '+'; font-size: 1.1rem; color: var(--lighter); transition: transform .2s; }
 details.limits[open] summary::after { transform: rotate(45deg); }
-details.limits ul { padding: .2rem 1.3rem 1.2rem 2.2rem; }
-details.limits li { font-size: .95rem; color: var(--muted); margin-bottom: .4rem; }
+details.limits ul   { padding: .2rem 1.3rem 1.2rem 2.2rem; }
+details.limits li   { font-size: .95rem; color: var(--muted); margin-bottom: .4rem; }
 
-/* ── REFERENCES ── */
-.refs { margin-top: 1.2rem; display: flex; flex-direction: column; gap: .5rem; }
+/* REFERENCES */
+.refs    { margin-top: 1.2rem; display: flex; flex-direction: column; gap: .5rem; }
 .refs li { font-size: .88rem; color: var(--muted); list-style: none;
-           padding-left: 2.2rem; position: relative; }
+           padding-left: 2.4rem; position: relative; }
 .refs li::before { content: attr(data-n); position: absolute; left: 0;
-                    font-family: 'Inter', sans-serif; font-size: .78rem; color: var(--lighter); font-weight: 600; }
+                   font-family: 'Inter', sans-serif; font-size: .78rem; color: var(--lighter); font-weight: 600; }
 
-/* ── FOOTER ── */
-footer {
-  border-top: 1px solid var(--border); padding: 2.5rem 1.5rem;
-  text-align: center; background: var(--bg-card);
-}
+/* FOOTER */
+footer { border-top: 1px solid var(--border); padding: 2.5rem 1.5rem;
+         text-align: center; background: var(--bg-card); }
 footer p { font-family: 'Inter', sans-serif; font-size: .8rem; color: var(--lighter); max-width: 100%; }
 footer strong { color: var(--muted); }
 </style>
@@ -237,23 +214,21 @@ footer strong { color: var(--muted); }
 
 <div id="tip"></div>
 
-<!-- NAV -->
 <nav>
   <span class="nav-brand">One Local Signal, Three Structural Decisions</span>
+  <a href="#brain">Inspiration</a>
   <a href="#idea">Mechanism</a>
   <a href="#arch">Architecture</a>
   <a href="#results">Results</a>
   <a href="#conclusion">Conclusion</a>
 </nav>
 
-<!-- ══════════════════════════════════════ -->
-<!-- HERO                                   -->
-<!-- ══════════════════════════════════════ -->
+<!-- ══════════════════ HERO ══════════════════ -->
 <section id="hero">
 <div class="container">
 <div class="reveal">
-  <div class="hero-type">Machine Learning · Continual Learning · Neural Architecture</div>
-  <h1 class="hero-title">One Local Signal,<br>Three Structural Decisions</h1>
+  <div class="hero-type">Machine Learning &middot; Continual Learning &middot; Neural Architecture</div>
+  <h1>One Local Signal,<br>Three Structural Decisions</h1>
   <p class="hero-subtitle">How neurons can grow, prune, and protect themselves without being told to</p>
 
   <div class="authors-row">
@@ -261,7 +236,7 @@ footer strong { color: var(--muted); }
       <div class="author-name">Arnav Dhiman</div>
       <div class="author-aff">Greenfingers Global School, India</div>
     </div>
-    <div class="author-sep">·</div>
+    <div class="author-sep">&middot;</div>
     <div class="author-block">
       <div class="author-name">Zhansaya Makhambetaliyeva</div>
       <div class="author-aff">Lingnan University, Hong Kong</div>
@@ -271,8 +246,8 @@ footer strong { color: var(--muted); }
   <div class="abstract-box">
     <div class="abstract-label">Abstract</div>
     <p>
-      We propose a metabolic neural network in which each neuron tracks a single statistic — its
-      <em>activation rate</em> r(i) — and uses it to make three distinct structural decisions
+      We propose a metabolic neural network in which each neuron tracks a single statistic, its
+      <em>activation rate</em> r(i), and uses it to make three distinct structural decisions
       autonomously: removing itself when chronically silent
       (<span class="tag tag-d">death</span>), duplicating itself when saturated during a learning
       plateau (<span class="tag tag-b">birth</span>), and freezing a protected subset of neurons when
@@ -281,24 +256,24 @@ footer strong { color: var(--muted); }
       We evaluate this mechanism on CIFAR-10 in a continual learning setting with three progressive
       phases of 4, 6, and 10 classes. The death-burst magnitude reliably distinguishes
       easy-to-medium task transitions from medium-to-hard ones with statistical certainty
-      (pooled <em>n</em> = 20, <em>p</em> &lt; 0.0001, Cohen's <em>d</em> = 2.15), replicated
-      across two independent batches of ten random seeds. Consolidation reduces catastrophic
-      forgetting relative to a metabolic baseline without consolidation (18.89% → 16.13%),
-      recovering most of the protection gap at a memory cost many orders of magnitude lower than
-      Elastic Weight Consolidation. A direct test against Fisher information shows modest rank
-      correlation (ρ = 0.17, <em>p</em> = 0.18), indicating that activation rate is a useful but
-      imperfect proxy for parameter importance. Together, the results demonstrate that a single local
-      signal can simultaneously serve as a task-change detector and a memory-protection trigger —
-      properties that prior continual learning systems typically achieve with two separate mechanisms.
+      (pooled <em>n</em>&thinsp;=&thinsp;20, <em>p</em>&thinsp;&lt;&thinsp;0.0001,
+      Cohen's <em>d</em>&thinsp;=&thinsp;2.15), replicated across two independent batches
+      of ten random seeds. Consolidation reduces catastrophic forgetting relative to a metabolic
+      baseline without consolidation (18.89% to 16.13%), recovering most of the protection gap at a
+      memory cost many orders of magnitude lower than Elastic Weight Consolidation. A direct test
+      against Fisher information shows modest rank correlation
+      (&rho;&thinsp;=&thinsp;0.17, <em>p</em>&thinsp;=&thinsp;0.18), indicating that activation rate
+      is a useful but imperfect proxy for parameter importance. Together, the results demonstrate that
+      a single local signal can simultaneously serve as a task-change detector and a
+      memory-protection trigger. These are properties that prior continual learning systems
+      typically achieve with two separate mechanisms.
     </p>
   </div>
 </div>
 </div>
 </section>
 
-<!-- ══════════════════════════════════════ -->
-<!-- THE PROBLEM                            -->
-<!-- ══════════════════════════════════════ -->
+<!-- ══════════════════ THE PROBLEM ══════════════════ -->
 <section id="problem">
 <div class="container">
 <div class="reveal">
@@ -314,62 +289,216 @@ footer strong { color: var(--muted); }
 </div>
 </section>
 
-<!-- ══════════════════════════════════════ -->
-<!-- THE MECHANISM                          -->
-<!-- ══════════════════════════════════════ -->
+<!-- ══════════════════ BRAIN INSPIRATION ══════════════════ -->
+<section id="brain">
+<div class="container-wide">
+<div class="reveal">
+  <div class="sec-label">Biological Inspiration</div>
+  <div class="sec-title">Nature's Blueprint: Brain to Network</div>
+  <p style="max-width:var(--max-w)">
+    The brain continuously remodels itself. Synaptic pruning eliminates weak, unused connections
+    during development. Synaptogenesis grows new ones where demand is highest. Long-term
+    potentiation locks in frequently-used pathways. Our metabolic mechanism translates each of
+    these three processes directly into the artificial neuron.
+  </p>
+
+  <div class="brain-card">
+    <svg id="brain-svg" viewBox="0 0 820 310" xmlns="http://www.w3.org/2000/svg">
+
+      <!-- ── LEFT: BIOLOGICAL NEURON ── -->
+      <text x="195" y="22" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="#888880" letter-spacing=".1em">BIOLOGICAL NEURON</text>
+
+      <!-- Dendrites (organic branching paths) -->
+      <!-- branch 1 upper-left -->
+      <path d="M 80 140 C 65 120, 50 100, 30 80" stroke="#bbbbb0" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M 50 100 C 40 88, 28 82, 16 70" stroke="#bbbbb0" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+      <path d="M 65 120 C 50 115, 36 118, 20 112" stroke="#bbbbb0" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+      <!-- branch 2 upper-mid -->
+      <path d="M 110 115 C 100 90, 95 68, 88 42" stroke="#bbbbb0" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M 95 68 C 82 60, 72 55, 62 44" stroke="#bbbbb0" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+      <path d="M 95 68 C 102 56, 110 50, 112 36" stroke="#bbbbb0" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+      <!-- branch 3 left -->
+      <path d="M 82 158 C 58 155, 36 148, 14 138" stroke="#bbbbb0" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M 36 148 C 28 140, 18 132, 8 126" stroke="#bbbbb0" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+      <!-- branch 4 lower-left -->
+      <path d="M 88 178 C 68 192, 48 205, 24 215" stroke="#bbbbb0" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M 48 205 C 36 198, 22 192, 10 185" stroke="#bbbbb0" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+      <path d="M 48 205 C 40 216, 30 226, 18 232" stroke="#bbbbb0" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+      <!-- branch 5 lower-mid -->
+      <path d="M 110 195 C 104 218, 96 240, 88 268" stroke="#bbbbb0" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M 96 240 C 84 246, 74 250, 62 255" stroke="#bbbbb0" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+      <path d="M 96 240 C 100 252, 100 260, 96 272" stroke="#bbbbb0" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+
+      <!-- Soma (cell body) -->
+      <ellipse cx="148" cy="158" rx="52" ry="48" fill="#faf9f6" stroke="#bbbbb0" stroke-width="1.6"/>
+      <!-- Nucleus -->
+      <ellipse cx="148" cy="158" rx="20" ry="18" fill="#f0eeea" stroke="#ccccc4" stroke-width="1"/>
+      <text x="148" y="163" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" fill="#aaa">nucleus</text>
+      <text x="148" y="142" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.5" fill="#888">soma</text>
+
+      <!-- Axon hillock + axon -->
+      <path d="M 196 162 C 218 162, 236 158, 256 158" stroke="#888880" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <!-- Myelin sheaths suggestion -->
+      <ellipse cx="268" cy="158" rx="8" ry="4" fill="#ebe9e3" stroke="#ccccc4" stroke-width="1"/>
+      <ellipse cx="290" cy="158" rx="8" ry="4" fill="#ebe9e3" stroke="#ccccc4" stroke-width="1"/>
+      <ellipse cx="312" cy="158" rx="8" ry="4" fill="#ebe9e3" stroke="#ccccc4" stroke-width="1"/>
+      <line x1="256" y1="158" x2="330" y2="158" stroke="#888880" stroke-width="2" stroke-linecap="round"/>
+
+      <!-- Axon terminals -->
+      <!-- terminal 1 (upper, red = dying/pruned) -->
+      <path d="M 330 158 C 342 148, 350 140, 358 132" stroke="#C0504D" stroke-width="1.5" stroke-dasharray="3,2" fill="none" opacity=".7"/>
+      <circle cx="362" cy="130" r="5" fill="#fdf0f0" stroke="#C0504D" stroke-width="1.2" opacity=".7"/>
+      <!-- terminal 2 (middle, normal) -->
+      <path d="M 330 158 C 342 158, 350 158, 360 158" stroke="#888880" stroke-width="1.5" fill="none"/>
+      <circle cx="364" cy="158" r="5.5" fill="#f5f4f0" stroke="#aaa" stroke-width="1.2"/>
+      <!-- terminal 3 (lower, green = new growth) -->
+      <path d="M 330 158 C 342 168, 350 176, 358 184" stroke="#4a9150" stroke-width="1.5" fill="none"/>
+      <circle cx="362" cy="187" r="6" fill="#f0f7f0" stroke="#4a9150" stroke-width="1.3"/>
+      <!-- new growth sparkle -->
+      <text x="362" y="204" text-anchor="middle" font-family="Inter,sans-serif" font-size="7.5" fill="#4a9150" font-weight="600">new</text>
+
+      <!-- ANNOTATIONS left side -->
+      <!-- pruning label -->
+      <line x1="358" y1="128" x2="390" y2="110" stroke="#C0504D" stroke-width=".8" stroke-dasharray="2,2" opacity=".6"/>
+      <text x="393" y="108" font-family="Inter,sans-serif" font-size="9" fill="#C0504D" font-weight="600">Synaptic pruning</text>
+      <text x="393" y="120" font-family="Inter,sans-serif" font-size="8.5" fill="#C0504D" opacity=".75">unused synapse removed</text>
+      <!-- new synapse label -->
+      <line x1="368" y1="187" x2="390" y2="208" stroke="#4a9150" stroke-width=".8" stroke-dasharray="2,2" opacity=".7"/>
+      <text x="393" y="206" font-family="Inter,sans-serif" font-size="9" fill="#4a9150" font-weight="600">Synaptogenesis</text>
+      <text x="393" y="218" font-family="Inter,sans-serif" font-size="8.5" fill="#4a9150" opacity=".75">new connection grows</text>
+      <!-- LTP label -->
+      <line x1="360" y1="158" x2="390" y2="158" stroke="#3d55a8" stroke-width=".8" stroke-dasharray="2,2" opacity=".6"/>
+      <text x="393" y="155" font-family="Inter,sans-serif" font-size="9" fill="#3d55a8" font-weight="600">Long-term potentiation</text>
+      <text x="393" y="167" font-family="Inter,sans-serif" font-size="8.5" fill="#3d55a8" opacity=".75">important pathway locked in</text>
+
+      <!-- ── DIVIDER ── -->
+      <line x1="460" y1="30" x2="460" y2="290" stroke="#ddddd5" stroke-width="1" stroke-dasharray="4,4"/>
+      <text x="460" y="295" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#ccc">inspires</text>
+
+      <!-- ── RIGHT: METABOLIC NEURON ── -->
+      <text x="640" y="22" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="#888880" letter-spacing=".1em">METABOLIC NEURON</text>
+
+      <!-- Input weights (dendrite-like lines) -->
+      <line x1="500" y1="92"  x2="565" y2="138" stroke="#bbbbb0" stroke-width="1.8" stroke-linecap="round"/>
+      <line x1="498" y1="130" x2="565" y2="148" stroke="#bbbbb0" stroke-width="1.8" stroke-linecap="round"/>
+      <line x1="498" y1="168" x2="565" y2="162" stroke="#bbbbb0" stroke-width="1.8" stroke-linecap="round"/>
+      <line x1="500" y1="210" x2="565" y2="175" stroke="#bbbbb0" stroke-width="1.8" stroke-linecap="round"/>
+      <!-- weight labels -->
+      <text x="490" y="93"  text-anchor="end" font-family="Inter,sans-serif" font-size="9" fill="#aaa">w₁</text>
+      <text x="490" y="131" text-anchor="end" font-family="Inter,sans-serif" font-size="9" fill="#aaa">w₂</text>
+      <text x="490" y="169" text-anchor="end" font-family="Inter,sans-serif" font-size="9" fill="#aaa">w₃</text>
+      <text x="490" y="211" text-anchor="end" font-family="Inter,sans-serif" font-size="9" fill="#aaa">w₄</text>
+
+      <!-- Neuron circle -->
+      <circle cx="608" cy="158" r="42" fill="#fffaf5" stroke="#b85c18" stroke-width="1.8"/>
+      <text x="608" y="153" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="#b85c18">r(i)</text>
+      <text x="608" y="168" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.5" fill="#c8844a">activation</text>
+      <text x="608" y="180" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.5" fill="#c8844a">rate</text>
+
+      <!-- Output line -->
+      <line x1="650" y1="158" x2="700" y2="158" stroke="#888880" stroke-width="2" marker-end="url(#brarr)" stroke-linecap="round"/>
+      <text x="720" y="162" font-family="Inter,sans-serif" font-size="9" fill="#aaa">output</text>
+
+      <!-- r(i) zones under the neuron -->
+      <!-- bar track -->
+      <rect x="558" y="218" width="100" height="8" rx="4" fill="#f0efeb" stroke="#ddddd5" stroke-width="1"/>
+      <!-- fill -->
+      <rect x="558" y="218" width="62"  height="8" rx="4" fill="#b85c18" opacity=".35"/>
+      <!-- dot -->
+      <circle cx="620" cy="222" r="5" fill="#b85c18" opacity=".8"/>
+      <text x="608" y="243" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.5" fill="#888">r(i) tracker</text>
+      <text x="558" y="254" font-family="Inter,sans-serif" font-size="8" fill="#aaa">0</text>
+      <text x="654" y="254" text-anchor="end" font-family="Inter,sans-serif" font-size="8" fill="#aaa">1</text>
+
+      <!-- Three decision outputs -->
+      <!-- DEATH -->
+      <path d="M 570 200 C 560 232, 548 250, 535 268" stroke="#C0504D" stroke-width="1.4" stroke-dasharray="4,3" fill="none"/>
+      <rect x="498" y="269" width="74" height="17" rx="4" fill="#fdf0f0" stroke="#C0504D" stroke-width="1"/>
+      <text x="535" y="281" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" font-weight="700" fill="#C0504D">DEATH</text>
+      <!-- BIRTH -->
+      <path d="M 608 200 L 608 269" stroke="#4a9150" stroke-width="1.4" stroke-dasharray="4,3" fill="none"/>
+      <rect x="571" y="269" width="74" height="17" rx="4" fill="#f0f7f0" stroke="#4a9150" stroke-width="1"/>
+      <text x="608" y="281" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" font-weight="700" fill="#4a9150">BIRTH</text>
+      <!-- CONSOLIDATE -->
+      <path d="M 646 200 C 660 232, 672 250, 682 268" stroke="#3d55a8" stroke-width="1.4" stroke-dasharray="4,3" fill="none"/>
+      <rect x="645" y="269" width="74" height="17" rx="4" fill="#f0f2fc" stroke="#3d55a8" stroke-width="1"/>
+      <text x="682" y="281" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" font-weight="700" fill="#3d55a8">CONSOLIDATE</text>
+
+      <!-- Bridge arrows (bio -> artificial) -->
+      <defs>
+        <marker id="brarr" markerWidth="7" markerHeight="5" refX="5" refY="2.5" orient="auto">
+          <polygon points="0 0,7 2.5,0 5" fill="#888880"/>
+        </marker>
+        <marker id="rarr" markerWidth="6" markerHeight="5" refX="4" refY="2.5" orient="auto">
+          <polygon points="0 0,6 2.5,0 5" fill="#C0504D"/>
+        </marker>
+        <marker id="garr" markerWidth="6" markerHeight="5" refX="4" refY="2.5" orient="auto">
+          <polygon points="0 0,6 2.5,0 5" fill="#4a9150"/>
+        </marker>
+        <marker id="barr" markerWidth="6" markerHeight="5" refX="4" refY="2.5" orient="auto">
+          <polygon points="0 0,6 2.5,0 5" fill="#3d55a8"/>
+        </marker>
+      </defs>
+
+      <!-- pruning -> death -->
+      <path d="M 458 114 C 471 114, 480 120, 490 125" stroke="#C0504D" stroke-width="1" fill="none" marker-end="url(#rarr)" opacity=".6"/>
+      <!-- synaptogenesis -> birth -->
+      <path d="M 458 212 C 471 210, 480 205, 490 200" stroke="#4a9150" stroke-width="1" fill="none" marker-end="url(#garr)" opacity=".7"/>
+      <!-- LTP -> consolidation -->
+      <path d="M 458 158 L 490 158" stroke="#3d55a8" stroke-width="1" fill="none" marker-end="url(#barr)" opacity=".6"/>
+    </svg>
+    <p class="brain-caption">Each biological process maps directly to one metabolic decision. The same activation rate r(i) drives all three.</p>
+  </div>
+</div>
+</div>
+</section>
+
+<!-- ══════════════════ MECHANISM ══════════════════ -->
 <section id="idea">
 <div class="container-wide">
 <div class="reveal">
   <div class="sec-label">Core Mechanism</div>
   <div class="sec-title">The Metabolic Spectrum</div>
   <p style="max-width:var(--max-w)">
-    Every neuron tracks its own activation rate r(i) — the fraction of recent training steps in which
+    Every neuron tracks its own activation rate r(i), the fraction of recent training steps in which
     it fired a non-zero output. This single number partitions each neuron into one of four regimes.
     Hover each zone to see the exact rule.
   </p>
 
   <div class="spectrum-card">
-    <div class="spectrum-card-title">Metabolic Spectrum &nbsp;·&nbsp; r(i) ∈ [0, 1]</div>
+    <div class="spectrum-card-title">Metabolic Spectrum &nbsp;&middot;&nbsp; r(i) &isin; [0, 1]</div>
     <svg id="spectrum-svg" viewBox="0 0 740 160" xmlns="http://www.w3.org/2000/svg">
-      <!-- zones -->
-      <rect x="0"   y="30" width="37"  height="68" rx="5" fill="#C0504D" opacity=".18" class="zone" data-tip="&lt;strong&gt;Death&lt;/strong&gt;&lt;br/&gt;r(i) &lt; 0.05 for 150 consecutive steps. Neuron removed — its gradient is identically zero, so removal is provably lossless."/>
-      <rect x="37"  y="30" width="185" height="68" rx="5" fill="#888880" opacity=".1"  class="zone" data-tip="&lt;strong&gt;Neutral&lt;/strong&gt;&lt;br/&gt;0.05 ≤ r(i) &lt; 0.30. Active enough to stay; not important enough to protect. Trains normally."/>
-      <rect x="222" y="30" width="296" height="68" rx="5" fill="#3d55a8" opacity=".12" class="zone" data-tip="&lt;strong&gt;Consolidation&lt;/strong&gt;&lt;br/&gt;r(i) ≥ 0.30. When 5+ deaths occur in one check, a task shift is inferred and every neuron in this zone is frozen."/>
-      <rect x="518" y="30" width="222" height="68" rx="5" fill="#4a9150" opacity=".14" class="zone" data-tip="&lt;strong&gt;Birth&lt;/strong&gt;&lt;br/&gt;r(i) &gt; 0.70 during a loss plateau. Neuron is duplicated with small noise, expanding capacity exactly where it is most needed."/>
+      <rect x="0"   y="30" width="37"  height="68" rx="5" fill="#C0504D" opacity=".18" class="zone" data-tip="&lt;strong&gt;Death&lt;/strong&gt;&lt;br/&gt;r(i) &lt; 0.05 for 150 consecutive steps. Neuron removed; its gradient is identically zero, so removal is provably lossless."/>
+      <rect x="37"  y="30" width="185" height="68" rx="5" fill="#888880" opacity=".1"  class="zone" data-tip="&lt;strong&gt;Neutral&lt;/strong&gt;&lt;br/&gt;0.05 &le; r(i) &lt; 0.30. Active enough to stay; not important enough to protect. Trains normally."/>
+      <rect x="222" y="30" width="296" height="68" rx="5" fill="#3d55a8" opacity=".12" class="zone" data-tip="&lt;strong&gt;Consolidation&lt;/strong&gt;&lt;br/&gt;r(i) &ge; 0.30. When 5+ deaths occur in one check, a task shift is inferred and every neuron in this zone is frozen."/>
+      <rect x="518" y="30" width="222" height="68" rx="5" fill="#4a9150" opacity=".14" class="zone" data-tip="&lt;strong&gt;Birth&lt;/strong&gt;&lt;br/&gt;r(i) &gt; 0.70 during a loss plateau. Neuron is duplicated with small noise, expanding capacity where it is most needed."/>
 
-      <!-- zone borders -->
       <rect x="0"   y="30" width="37"  height="68" rx="5" fill="none" stroke="#C0504D" stroke-width="1.2" opacity=".5"/>
       <rect x="222" y="30" width="296" height="68" rx="5" fill="none" stroke="#3d55a8" stroke-width="1.2" opacity=".4"/>
       <rect x="518" y="30" width="222" height="68" rx="5" fill="none" stroke="#4a9150" stroke-width="1.2" opacity=".5"/>
 
-      <!-- labels inside zones -->
       <text x="18"  y="67" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" font-weight="700" fill="#C0504D">DIE</text>
       <text x="129" y="67" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="#888880">Neutral</text>
       <text x="370" y="63" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" font-weight="700" fill="#3d55a8">PROTECT</text>
       <text x="629" y="67" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" font-weight="700" fill="#4a9150">DIVIDE</text>
 
-      <!-- threshold lines -->
       <line x1="37"  y1="28" x2="37"  y2="100" stroke="#bbbbb0" stroke-width="1" stroke-dasharray="3,3"/>
       <line x1="222" y1="28" x2="222" y2="100" stroke="#bbbbb0" stroke-width="1" stroke-dasharray="3,3"/>
       <line x1="518" y1="28" x2="518" y2="100" stroke="#bbbbb0" stroke-width="1" stroke-dasharray="3,3"/>
-
-      <!-- axis -->
       <line x1="0" y1="100" x2="740" y2="100" stroke="#ddddd5" stroke-width="1"/>
 
-      <!-- tick labels -->
       <text x="0"   y="115" font-family="Inter,sans-serif" font-size="10" fill="#aaa">0</text>
       <text x="32"  y="115" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#888">0.05</text>
       <text x="222" y="115" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#888">0.30</text>
       <text x="518" y="115" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#888">0.70</text>
       <text x="740" y="115" text-anchor="end"    font-family="Inter,sans-serif" font-size="10" fill="#aaa">1.0</text>
-
       <text x="370" y="148" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#bbb">Hover a zone to see the decision rule</text>
     </svg>
 
     <div class="spectrum-legend">
       <div class="leg-item"><div class="leg-dot" style="background:#C0504D"></div> Death (r &lt; 0.05)</div>
-      <div class="leg-item"><div class="leg-dot" style="background:#888880"></div> Neutral (0.05–0.30)</div>
-      <div class="leg-item"><div class="leg-dot" style="background:#3d55a8"></div> Consolidation (0.30–0.70)</div>
+      <div class="leg-item"><div class="leg-dot" style="background:#888880"></div> Neutral (0.05&ndash;0.30)</div>
+      <div class="leg-item"><div class="leg-dot" style="background:#3d55a8"></div> Consolidation (0.30&ndash;0.70)</div>
       <div class="leg-item"><div class="leg-dot" style="background:#4a9150"></div> Birth (&gt; 0.70)</div>
     </div>
   </div>
@@ -377,15 +506,13 @@ footer strong { color: var(--muted); }
 </div>
 </section>
 
-<!-- ══════════════════════════════════════ -->
-<!-- ARCHITECTURE                           -->
-<!-- ══════════════════════════════════════ -->
+<!-- ══════════════════ ARCHITECTURE ══════════════════ -->
 <section id="arch">
 <div class="container-wide">
 <div class="reveal">
   <div class="sec-label">Model Design</div>
   <div class="sec-title">Architecture</div>
-  <p style="max-width:var(--max-w)">A convolutional backbone feeds a single <em>Metabolic Layer</em> whose neurons continuously monitor their activation rates and trigger structural changes — no external controller required. The dashed colored arrows below represent the self-modifying feedback loop.</p>
+  <p style="max-width:var(--max-w)">A convolutional backbone feeds a single <em>Metabolic Layer</em> whose neurons continuously monitor their activation rates and trigger structural changes without any external controller. The dashed colored arrows below represent the self-modifying feedback loop.</p>
 
   <div class="arch-scroll">
     <svg id="arch-svg" viewBox="0 0 860 320" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:860px;min-width:560px;">
@@ -397,86 +524,69 @@ footer strong { color: var(--muted); }
         <marker id="ab" markerWidth="7" markerHeight="5" refX="5" refY="2.5" orient="auto"><polygon points="0 0,7 2.5,0 5" fill="#3d55a8"/></marker>
       </defs>
 
-      <!-- Input -->
       <rect x="8" y="108" width="110" height="64" rx="7" fill="#fff" stroke="#ddddd5" stroke-width="1.2"/>
       <text x="63" y="133" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="#1a1a18">Input Image</text>
-      <text x="63" y="150" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5"  fill="#888">3 × 32 × 32</text>
+      <text x="63" y="150" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5"  fill="#888">3 &times; 32 &times; 32</text>
       <text x="63" y="163" text-anchor="middle" font-family="Inter,sans-serif" font-size="9"    fill="#aaa">CIFAR-10</text>
       <line x1="118" y1="140" x2="146" y2="140" stroke="#bbbbb0" stroke-width="1.5" marker-end="url(#a0)"/>
 
-      <!-- Conv Backbone -->
       <rect x="148" y="98" width="130" height="84" rx="7" fill="#fff" stroke="#ddddd5" stroke-width="1.2"/>
       <text x="213" y="124" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="#1a1a18">Conv Backbone</text>
-      <text x="213" y="141" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" fill="#888">32 → 64 → 128 filters</text>
+      <text x="213" y="141" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" fill="#888">32 &rarr; 64 &rarr; 128 filters</text>
       <text x="213" y="157" text-anchor="middle" font-family="Inter,sans-serif" font-size="9"   fill="#aaa">ReLU + BatchNorm</text>
-      <text x="213" y="172" text-anchor="middle" font-family="Inter,sans-serif" font-size="9"   fill="#aaa">3 × conv layers</text>
+      <text x="213" y="172" text-anchor="middle" font-family="Inter,sans-serif" font-size="9"   fill="#aaa">3 conv layers</text>
       <line x1="278" y1="140" x2="306" y2="140" stroke="#bbbbb0" stroke-width="1.5" marker-end="url(#a0)"/>
 
-      <!-- Metabolic Layer -->
       <rect x="308" y="82" width="164" height="116" rx="8" fill="#fffaf5" stroke="#b85c18" stroke-width="1.8"/>
       <text x="390" y="110" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#b85c18">Metabolic Layer</text>
       <text x="390" y="128" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#b85c18">256 neuron slots</text>
       <text x="390" y="146" text-anchor="middle" font-family="Inter,sans-serif" font-size="9"  fill="#c8844a">tracks r(i) per neuron</text>
       <circle cx="356" cy="175" r="7" fill="#fdf0f0" stroke="#C0504D" stroke-width="1.2"/>
-      <text x="356" y="179" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.5" fill="#C0504D" font-weight="700">✕</text>
+      <text x="356" y="179" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.5" fill="#C0504D" font-weight="700">&times;</text>
       <circle cx="390" cy="175" r="7" fill="#f0f7f0" stroke="#4a9150" stroke-width="1.2"/>
       <text x="390" y="179" text-anchor="middle" font-family="Inter,sans-serif" font-size="9"   fill="#4a9150" font-weight="700">+</text>
       <circle cx="424" cy="175" r="7" fill="#f0f2fc" stroke="#3d55a8" stroke-width="1.2"/>
-      <text x="424" y="179" text-anchor="middle" font-family="Inter,sans-serif" font-size="8"   fill="#3d55a8" font-weight="700">❄</text>
+      <text x="424" y="179" text-anchor="middle" font-family="Inter,sans-serif" font-size="8"   fill="#3d55a8" font-weight="700">&#10052;</text>
       <line x1="472" y1="140" x2="498" y2="140" stroke="#bbbbb0" stroke-width="1.5" marker-end="url(#a0)"/>
 
-      <!-- Classifier -->
       <rect x="500" y="108" width="120" height="64" rx="7" fill="#fff" stroke="#ddddd5" stroke-width="1.2"/>
       <text x="560" y="133" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="#1a1a18">Classifier Head</text>
       <text x="560" y="150" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" fill="#888">FC + Softmax</text>
-      <text x="560" y="163" text-anchor="middle" font-family="Inter,sans-serif" font-size="9"   fill="#aaa">256 → C classes</text>
+      <text x="560" y="163" text-anchor="middle" font-family="Inter,sans-serif" font-size="9"   fill="#aaa">256 &rarr; C classes</text>
       <line x1="620" y1="140" x2="648" y2="140" stroke="#bbbbb0" stroke-width="1.5" marker-end="url(#a0)"/>
 
-      <!-- Prediction -->
       <rect x="650" y="112" width="100" height="56" rx="7" fill="#f5faf5" stroke="#ddddd5" stroke-width="1.2"/>
       <text x="700" y="137" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="#1a1a18">Prediction</text>
-      <text x="700" y="152" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" fill="#888">Class ∈ {0…C}</text>
+      <text x="700" y="152" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" fill="#888">Class &isin; {0&hellip;C}</text>
 
-      <!-- ── Feedback loop ── -->
       <line x1="390" y1="198" x2="390" y2="230" stroke="#b85c18" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#ao)"/>
-
-      <!-- r(i) box -->
       <rect x="315" y="232" width="150" height="42" rx="7" fill="#fff" stroke="#b85c18" stroke-width="1.2"/>
       <text x="390" y="250" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" font-weight="600" fill="#b85c18">Activation Rate r(i)</text>
-      <text x="390" y="265" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.5"  fill="#c8844a">per neuron · rolling window</text>
+      <text x="390" y="265" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.5"  fill="#c8844a">per neuron &middot; rolling window</text>
 
-      <!-- fan-out -->
       <line x1="390" y1="274" x2="390" y2="292" stroke="#ddddd5" stroke-width="1"/>
       <line x1="210" y1="292" x2="570" y2="292" stroke="#ddddd5" stroke-width="1"/>
       <line x1="210" y1="292" x2="210" y2="298" stroke="#ddddd5" stroke-width="1"/>
       <line x1="570" y1="292" x2="570" y2="298" stroke="#ddddd5" stroke-width="1"/>
 
-      <!-- DEATH -->
       <rect x="148" y="298" width="124" height="17" rx="4" fill="#fdf0f0" stroke="#C0504D" stroke-width="1"/>
       <text x="210" y="311" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" font-weight="700" fill="#C0504D">DEATH</text>
-
-      <!-- BIRTH -->
       <rect x="328" y="298" width="124" height="17" rx="4" fill="#f0f7f0" stroke="#4a9150" stroke-width="1"/>
       <text x="390" y="311" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" font-weight="700" fill="#4a9150">BIRTH</text>
-
-      <!-- CONSOLIDATE -->
       <rect x="508" y="298" width="124" height="17" rx="4" fill="#f0f2fc" stroke="#3d55a8" stroke-width="1"/>
       <text x="570" y="311" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" font-weight="700" fill="#3d55a8">CONSOLIDATE</text>
 
-      <!-- feedback arrows (animated dashes) -->
       <path d="M210 298 C210 268,300 238,336 198" stroke="#C0504D" stroke-width="1.8" stroke-dasharray="7,4" fill="none" marker-end="url(#ar)" class="adash"/>
       <path d="M390 298 C390 270,390 245,390 198" stroke="#4a9150" stroke-width="1.8" stroke-dasharray="7,4" fill="none" marker-end="url(#ag)" class="adash" style="animation-delay:.5s"/>
       <path d="M570 298 C570 268,476 238,444 198" stroke="#3d55a8" stroke-width="1.8" stroke-dasharray="7,4" fill="none" marker-end="url(#ab)" class="adash" style="animation-delay:1s"/>
     </svg>
   </div>
-  <p style="font-family:'Inter',sans-serif;font-size:.78rem;color:var(--lighter);text-align:center;margin-top:.4rem;">Colored dashed arrows close the feedback loop — no external controller</p>
+  <p style="font-family:'Inter',sans-serif;font-size:.78rem;color:var(--lighter);text-align:center;margin-top:.4rem;">Colored dashed arrows close the feedback loop; no external controller involved</p>
 </div>
 </div>
 </section>
 
-<!-- ══════════════════════════════════════ -->
-<!-- THEORY                                 -->
-<!-- ══════════════════════════════════════ -->
+<!-- ══════════════════ THEORY ══════════════════ -->
 <section id="theory">
 <div class="container">
 <div class="reveal">
@@ -486,16 +596,16 @@ footer strong { color: var(--muted); }
     <div class="proof-title">Proof sketch</div>
     <p class="proof-body">
       A silent ReLU neuron outputs exactly zero on every activation. Its gradient contribution is
-      therefore identically zero — low activation rate alone certifies zero contribution, no further
+      therefore identically zero. Low activation rate alone certifies zero contribution; no further
       analysis required.
     </p>
     <div class="proof-eq">
       \( o_i = 0 \;\Longrightarrow\; \dfrac{\partial \mathcal{L}}{\partial w_i} \;\propto\; o_i \;=\; 0 \)
     </div>
     <div class="proof-note">
-      <strong>Birth and consolidation</strong> use the same signal to infer importance — a weaker
+      <strong>Birth and consolidation</strong> use the same signal to infer importance, a weaker
       claim. Tested directly against real Fisher information:
-      <strong>ρ = 0.17, <em>p</em> = 0.18.</strong>
+      <strong>&rho;&thinsp;=&thinsp;0.17, <em>p</em>&thinsp;=&thinsp;0.18.</strong>
       Empirically useful; not yet theoretically grounded.
     </div>
   </div>
@@ -503,16 +613,14 @@ footer strong { color: var(--muted); }
 </div>
 </section>
 
-<!-- ══════════════════════════════════════ -->
-<!-- RESULTS                                -->
-<!-- ══════════════════════════════════════ -->
+<!-- ══════════════════ RESULTS ══════════════════ -->
 <section id="results">
 <div class="container">
 <div class="reveal">
   <div class="sec-label">Results</div>
-  <div class="sec-title">Result 1 — Shift Detection</div>
+  <div class="sec-title">Result 1: Shift Detection</div>
   <p>
-    Three phases of CIFAR-10 — 4, then 6, then 10 categories — with no task labels given to the
+    Three phases of CIFAR-10 with 4, then 6, then 10 categories, with no task labels given to the
     network. Does death magnitude track task difficulty?
   </p>
 
@@ -521,14 +629,14 @@ footer strong { color: var(--muted); }
     <div class="chart-inner"><canvas id="chart-shift" height="240"></canvas></div>
     <div class="chart-note">
       <p>Harder curriculum jump caused far more neurons to <span class="tag tag-d">die</span>.</p>
-      <p>Replicated across two independent batches of 10 seeds — 20 out of 20 seeds agree.</p>
+      <p>Replicated across two independent batches of 10 seeds: 20 out of 20 seeds agree.</p>
       <p>A second dataset (SVHN) did not replicate, likely because its classes are more visually similar to begin with.</p>
     </div>
   </div>
 </div>
 
 <div class="reveal" style="margin-top:3.5rem;">
-  <div class="sec-title">Result 2 — Plasticity Needs Stability</div>
+  <div class="sec-title">Result 2: Plasticity Needs Stability</div>
   <p>Five skills learned sequentially on Split-CIFAR-10. How much is forgotten?</p>
 
   <div class="chart-card">
@@ -537,16 +645,14 @@ footer strong { color: var(--muted); }
     <div class="chart-note">
       <p>Without <span class="tag tag-c">consolidation</span>, the metabolic network forgets <em>more</em> than the fixed-architecture baseline (18.89% vs 16.83%).</p>
       <p>With consolidation, most of that loss is recovered (16.13%).</p>
-      <p>EWC forgets less (7.07%) but requires roughly <strong>10,000× more memory per skill</strong>.</p>
+      <p>EWC forgets less (7.07%) but requires roughly <strong>10,000&times; more memory per skill</strong>.</p>
     </div>
   </div>
 </div>
 </div>
 </section>
 
-<!-- ══════════════════════════════════════ -->
-<!-- WHY THIS MATTERS                       -->
-<!-- ══════════════════════════════════════ -->
+<!-- ══════════════════ WHY THIS MATTERS ══════════════════ -->
 <section id="impact">
 <div class="container">
 <div class="reveal">
@@ -557,12 +663,12 @@ footer strong { color: var(--muted); }
     <div class="card">
       <div class="card-icon">📱</div>
       <div class="card-title">Smart Assistants</div>
-      <p>Allocate more compute only on harder questions — not every request — without retraining.</p>
+      <p>Allocate more compute only on harder questions, not every request, without retraining.</p>
     </div>
     <div class="card">
       <div class="card-icon">🤖</div>
       <div class="card-title">Continual Robotics</div>
-      <p>Acquire new motor skills without overwriting prior ones — no rehearsal buffer required.</p>
+      <p>Acquire new motor skills without overwriting prior ones, with no rehearsal buffer required.</p>
     </div>
     <div class="card">
       <div class="card-icon">⌚</div>
@@ -574,29 +680,25 @@ footer strong { color: var(--muted); }
 </div>
 </section>
 
-<!-- ══════════════════════════════════════ -->
-<!-- CONCLUSION                             -->
-<!-- ══════════════════════════════════════ -->
+<!-- ══════════════════ CONCLUSION ══════════════════ -->
 <section id="conclusion">
 <div class="container">
 <div class="reveal">
   <div class="sec-label">Summary</div>
   <div class="sec-title">Conclusion</div>
   <p class="conclusion-text">
-    One number lets neurons sense change and protect memory — jobs that usually require two separate
+    One number lets neurons sense change and protect memory: jobs that usually require two separate
     systems. <span class="tag tag-d">Sensing change</span> is proven:
     <span class="stat-pill">p &lt; 0.0001</span>, replicated twice across 20 independent seeds.
-    <span class="tag tag-c">Protecting memory</span> is real but not yet fully explained — the
-    Fisher correlation (ρ = 0.17) is modest, yet the forgetting gap closes in practice. Both results
-    are reported here directly, without softening.
+    <span class="tag tag-c">Protecting memory</span> is real but not yet fully explained. The
+    Fisher correlation (&rho;&thinsp;=&thinsp;0.17) is modest, yet the forgetting gap closes in practice.
+    Both results are reported here directly, without softening.
   </p>
 </div>
 </div>
 </section>
 
-<!-- ══════════════════════════════════════ -->
-<!-- LIMITATIONS                            -->
-<!-- ══════════════════════════════════════ -->
+<!-- ══════════════════ LIMITATIONS ══════════════════ -->
 <section id="limitations">
 <div class="container">
 <div class="reveal">
@@ -605,10 +707,10 @@ footer strong { color: var(--muted); }
   <details class="limits" open>
     <summary>Known limitations</summary>
     <ul>
-      <li>One architecture, one layer type — untested on convolutional or attention layers.</li>
+      <li>One architecture, one layer type; untested on convolutional or attention layers.</li>
       <li>Thresholds (0.05, 0.30, 0.70) are fixed and not yet swept or learned.</li>
-      <li>Task identity is known at evaluation; online end-to-end detection untested.</li>
-      <li>Did not replicate on SVHN — shift detection is not universal across datasets.</li>
+      <li>Task identity is known at evaluation; online end-to-end detection is untested.</li>
+      <li>Did not replicate on SVHN; shift detection is not universal across datasets.</li>
       <li>No theory yet for why <span class="tag tag-b">birth</span> and <span class="tag tag-c">consolidation</span> work as well as they empirically do.</li>
     </ul>
   </details>
@@ -616,9 +718,7 @@ footer strong { color: var(--muted); }
 </div>
 </section>
 
-<!-- ══════════════════════════════════════ -->
-<!-- REFERENCES                             -->
-<!-- ══════════════════════════════════════ -->
+<!-- ══════════════════ REFERENCES ══════════════════ -->
 <section id="references">
 <div class="container">
 <div class="reveal">
@@ -635,21 +735,18 @@ footer strong { color: var(--muted); }
 </div>
 </section>
 
-<!-- FOOTER -->
 <footer>
-  <p><strong>Arnav Dhiman</strong> · Greenfingers Global School, India · 2025</p>
+  <p><strong>Arnav Dhiman</strong> &middot; Greenfingers Global School, India &middot; 2025</p>
   <p style="margin-top:.3rem;">One Local Signal, Three Structural Decisions</p>
 </footer>
 
 <script>
-/* ── Reveal on scroll ── */
 const io = new IntersectionObserver(entries =>
   entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }),
   { threshold: 0.1 }
 );
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-/* ── Spectrum tooltip ── */
 const tip = document.getElementById('tip');
 document.querySelectorAll('.zone').forEach(z => {
   z.style.cursor = 'pointer';
@@ -658,11 +755,9 @@ document.querySelectorAll('.zone').forEach(z => {
   z.addEventListener('mouseleave', () => { tip.style.display='none'; });
 });
 
-/* ── Charts ── */
 window.addEventListener('load', () => {
   const font = { family: 'Inter, sans-serif', size: 11 };
 
-  /* Chart 1 */
   const c1 = document.getElementById('chart-shift').getContext('2d');
   new Chart(c1, {
     type: 'bar',
@@ -670,13 +765,13 @@ window.addEventListener('load', () => {
       labels: ['Easy → Medium', 'Medium → Hard'],
       datasets: [{ data: [5.1, 27.8],
         backgroundColor: ['rgba(74,145,80,.15)', 'rgba(192,80,77,.15)'],
-        borderColor:     ['#4a9150','#C0504D'],
+        borderColor: ['#4a9150','#C0504D'],
         borderWidth: 1.5, borderRadius: 6, borderSkipped: false }]
     },
     options: {
-      responsive: true, plugins: { legend: { display: false },
-        tooltip: { callbacks: { label: c => `Mean: ${c.parsed.y} (±${c.dataIndex===0?'4.4':'7.4'})` },
-          titleFont: font, bodyFont: font } },
+      responsive: true,
+      plugins: { legend: { display: false },
+        tooltip: { callbacks: { label: c => `Mean: ${c.parsed.y} (±${c.dataIndex===0?'4.4':'7.4'})` }, titleFont: font, bodyFont: font } },
       scales: {
         y: { beginAtZero: true, title: { display: true, text: 'Mean neuron deaths at transition', font, color: '#888' },
              grid: { color: '#f0f0ec' }, ticks: { color: '#888', font } },
@@ -684,7 +779,7 @@ window.addEventListener('load', () => {
       }, animation: { duration: 900, easing: 'easeOutQuart' }
     },
     plugins: [{ id: 'eb', afterDatasetsDraw(chart) {
-      const { ctx, scales: { x, y } } = chart;
+      const { ctx, scales: { y } } = chart;
       const errs = [4.4, 7.4];
       chart.getDatasetMeta(0).data.forEach((bar, i) => {
         const v = chart.data.datasets[0].data[i], e = errs[i], cx = bar.x;
@@ -698,7 +793,6 @@ window.addEventListener('load', () => {
     }}]
   });
 
-  /* Chart 2 */
   const c2 = document.getElementById('chart-forget').getContext('2d');
   const vals = [16.83, 7.07, 18.89, 16.13];
   const bgs  = ['rgba(136,136,128,.12)','rgba(61,85,168,.12)','rgba(184,92,24,.15)','rgba(59,79,160,.18)'];
@@ -710,7 +804,8 @@ window.addEventListener('load', () => {
       datasets: [{ data: vals, backgroundColor: bgs, borderColor: bds, borderWidth: 1.5, borderRadius: 6, borderSkipped: false }]
     },
     options: {
-      responsive: true, plugins: { legend: { display: false },
+      responsive: true,
+      plugins: { legend: { display: false },
         tooltip: { callbacks: { label: c => `Forgetting: ${c.parsed.y}%` }, titleFont: font, bodyFont: font } },
       scales: {
         y: { beginAtZero: true, max: 24,
@@ -723,7 +818,7 @@ window.addEventListener('load', () => {
       const { ctx, scales: { y } } = chart;
       chart.getDatasetMeta(0).data.forEach((bar, i) => {
         ctx.save();
-        ctx.font = `600 11px Inter, sans-serif`;
+        ctx.font = '600 11px Inter, sans-serif';
         ctx.fillStyle = bds[i]; ctx.textAlign = 'center';
         ctx.fillText(vals[i]+'%', bar.x, y.getPixelForValue(vals[i]) - 7);
         ctx.restore();

@@ -197,11 +197,16 @@ details.limits ul   { padding: .2rem 1.3rem 1.2rem 2.2rem; }
 details.limits li   { font-size: .95rem; color: var(--muted); margin-bottom: .4rem; }
 
 /* REFERENCES */
-.refs    { margin-top: 1.2rem; display: flex; flex-direction: column; gap: .5rem; }
+.refs    { margin-top: 1.2rem; display: flex; flex-direction: column; gap: 1.4rem; }
 .refs li { font-size: .88rem; color: var(--muted); list-style: none;
            padding-left: 2.4rem; position: relative; }
 .refs li::before { content: attr(data-n); position: absolute; left: 0;
-                   font-family: 'Inter', sans-serif; font-size: .78rem; color: var(--lighter); font-weight: 600; }
+                   font-family: 'Inter', sans-serif; font-size: .78rem; color: var(--lighter); font-weight: 600; top: .05rem; }
+.ref-title  { font-weight: 600; color: var(--text); display: block; margin-bottom: .15rem; }
+.ref-source { color: var(--lighter); font-size: .82rem; display: block; margin-bottom: .3rem; font-family: 'Inter', sans-serif; }
+.ref-key    { font-size: .85rem; color: var(--muted); display: block; border-left: 2px solid var(--border); padding-left: .7rem; margin-top: .35rem; }
+.ref-url    { font-family: 'Inter', sans-serif; font-size: .76rem; color: var(--accent); text-decoration: none; display: inline-block; margin-top: .2rem; }
+.ref-url:hover { text-decoration: underline; }
 
 /* FOOTER */
 footer { border-top: 1px solid var(--border); padding: 2.5rem 1.5rem;
@@ -303,149 +308,121 @@ footer strong { color: var(--muted); }
   </p>
 
   <div class="brain-card">
-    <svg id="brain-svg" viewBox="0 0 820 310" xmlns="http://www.w3.org/2000/svg">
-
-      <!-- ── LEFT: BIOLOGICAL NEURON ── -->
-      <text x="195" y="22" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="#888880" letter-spacing=".1em">BIOLOGICAL NEURON</text>
-
-      <!-- Dendrites (organic branching paths) -->
-      <!-- branch 1 upper-left -->
-      <path d="M 80 140 C 65 120, 50 100, 30 80" stroke="#bbbbb0" stroke-width="2" fill="none" stroke-linecap="round"/>
-      <path d="M 50 100 C 40 88, 28 82, 16 70" stroke="#bbbbb0" stroke-width="1.4" fill="none" stroke-linecap="round"/>
-      <path d="M 65 120 C 50 115, 36 118, 20 112" stroke="#bbbbb0" stroke-width="1.4" fill="none" stroke-linecap="round"/>
-      <!-- branch 2 upper-mid -->
-      <path d="M 110 115 C 100 90, 95 68, 88 42" stroke="#bbbbb0" stroke-width="2" fill="none" stroke-linecap="round"/>
-      <path d="M 95 68 C 82 60, 72 55, 62 44" stroke="#bbbbb0" stroke-width="1.4" fill="none" stroke-linecap="round"/>
-      <path d="M 95 68 C 102 56, 110 50, 112 36" stroke="#bbbbb0" stroke-width="1.4" fill="none" stroke-linecap="round"/>
-      <!-- branch 3 left -->
-      <path d="M 82 158 C 58 155, 36 148, 14 138" stroke="#bbbbb0" stroke-width="2" fill="none" stroke-linecap="round"/>
-      <path d="M 36 148 C 28 140, 18 132, 8 126" stroke="#bbbbb0" stroke-width="1.4" fill="none" stroke-linecap="round"/>
-      <!-- branch 4 lower-left -->
-      <path d="M 88 178 C 68 192, 48 205, 24 215" stroke="#bbbbb0" stroke-width="2" fill="none" stroke-linecap="round"/>
-      <path d="M 48 205 C 36 198, 22 192, 10 185" stroke="#bbbbb0" stroke-width="1.4" fill="none" stroke-linecap="round"/>
-      <path d="M 48 205 C 40 216, 30 226, 18 232" stroke="#bbbbb0" stroke-width="1.4" fill="none" stroke-linecap="round"/>
-      <!-- branch 5 lower-mid -->
-      <path d="M 110 195 C 104 218, 96 240, 88 268" stroke="#bbbbb0" stroke-width="2" fill="none" stroke-linecap="round"/>
-      <path d="M 96 240 C 84 246, 74 250, 62 255" stroke="#bbbbb0" stroke-width="1.4" fill="none" stroke-linecap="round"/>
-      <path d="M 96 240 C 100 252, 100 260, 96 272" stroke="#bbbbb0" stroke-width="1.4" fill="none" stroke-linecap="round"/>
-
-      <!-- Soma (cell body) -->
-      <ellipse cx="148" cy="158" rx="52" ry="48" fill="#faf9f6" stroke="#bbbbb0" stroke-width="1.6"/>
-      <!-- Nucleus -->
-      <ellipse cx="148" cy="158" rx="20" ry="18" fill="#f0eeea" stroke="#ccccc4" stroke-width="1"/>
-      <text x="148" y="163" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" fill="#aaa">nucleus</text>
-      <text x="148" y="142" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.5" fill="#888">soma</text>
-
-      <!-- Axon hillock + axon -->
-      <path d="M 196 162 C 218 162, 236 158, 256 158" stroke="#888880" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-      <!-- Myelin sheaths suggestion -->
-      <ellipse cx="268" cy="158" rx="8" ry="4" fill="#ebe9e3" stroke="#ccccc4" stroke-width="1"/>
-      <ellipse cx="290" cy="158" rx="8" ry="4" fill="#ebe9e3" stroke="#ccccc4" stroke-width="1"/>
-      <ellipse cx="312" cy="158" rx="8" ry="4" fill="#ebe9e3" stroke="#ccccc4" stroke-width="1"/>
-      <line x1="256" y1="158" x2="330" y2="158" stroke="#888880" stroke-width="2" stroke-linecap="round"/>
-
-      <!-- Axon terminals -->
-      <!-- terminal 1 (upper, red = dying/pruned) -->
-      <path d="M 330 158 C 342 148, 350 140, 358 132" stroke="#C0504D" stroke-width="1.5" stroke-dasharray="3,2" fill="none" opacity=".7"/>
-      <circle cx="362" cy="130" r="5" fill="#fdf0f0" stroke="#C0504D" stroke-width="1.2" opacity=".7"/>
-      <!-- terminal 2 (middle, normal) -->
-      <path d="M 330 158 C 342 158, 350 158, 360 158" stroke="#888880" stroke-width="1.5" fill="none"/>
-      <circle cx="364" cy="158" r="5.5" fill="#f5f4f0" stroke="#aaa" stroke-width="1.2"/>
-      <!-- terminal 3 (lower, green = new growth) -->
-      <path d="M 330 158 C 342 168, 350 176, 358 184" stroke="#4a9150" stroke-width="1.5" fill="none"/>
-      <circle cx="362" cy="187" r="6" fill="#f0f7f0" stroke="#4a9150" stroke-width="1.3"/>
-      <!-- new growth sparkle -->
-      <text x="362" y="204" text-anchor="middle" font-family="Inter,sans-serif" font-size="7.5" fill="#4a9150" font-weight="600">new</text>
-
-      <!-- ANNOTATIONS left side -->
-      <!-- pruning label -->
-      <line x1="358" y1="128" x2="390" y2="110" stroke="#C0504D" stroke-width=".8" stroke-dasharray="2,2" opacity=".6"/>
-      <text x="393" y="108" font-family="Inter,sans-serif" font-size="9" fill="#C0504D" font-weight="600">Synaptic pruning</text>
-      <text x="393" y="120" font-family="Inter,sans-serif" font-size="8.5" fill="#C0504D" opacity=".75">unused synapse removed</text>
-      <!-- new synapse label -->
-      <line x1="368" y1="187" x2="390" y2="208" stroke="#4a9150" stroke-width=".8" stroke-dasharray="2,2" opacity=".7"/>
-      <text x="393" y="206" font-family="Inter,sans-serif" font-size="9" fill="#4a9150" font-weight="600">Synaptogenesis</text>
-      <text x="393" y="218" font-family="Inter,sans-serif" font-size="8.5" fill="#4a9150" opacity=".75">new connection grows</text>
-      <!-- LTP label -->
-      <line x1="360" y1="158" x2="390" y2="158" stroke="#3d55a8" stroke-width=".8" stroke-dasharray="2,2" opacity=".6"/>
-      <text x="393" y="155" font-family="Inter,sans-serif" font-size="9" fill="#3d55a8" font-weight="600">Long-term potentiation</text>
-      <text x="393" y="167" font-family="Inter,sans-serif" font-size="8.5" fill="#3d55a8" opacity=".75">important pathway locked in</text>
-
-      <!-- ── DIVIDER ── -->
-      <line x1="460" y1="30" x2="460" y2="290" stroke="#ddddd5" stroke-width="1" stroke-dasharray="4,4"/>
-      <text x="460" y="295" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#ccc">inspires</text>
-
-      <!-- ── RIGHT: METABOLIC NEURON ── -->
-      <text x="640" y="22" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="#888880" letter-spacing=".1em">METABOLIC NEURON</text>
-
-      <!-- Input weights (dendrite-like lines) -->
-      <line x1="500" y1="92"  x2="565" y2="138" stroke="#bbbbb0" stroke-width="1.8" stroke-linecap="round"/>
-      <line x1="498" y1="130" x2="565" y2="148" stroke="#bbbbb0" stroke-width="1.8" stroke-linecap="round"/>
-      <line x1="498" y1="168" x2="565" y2="162" stroke="#bbbbb0" stroke-width="1.8" stroke-linecap="round"/>
-      <line x1="500" y1="210" x2="565" y2="175" stroke="#bbbbb0" stroke-width="1.8" stroke-linecap="round"/>
-      <!-- weight labels -->
-      <text x="490" y="93"  text-anchor="end" font-family="Inter,sans-serif" font-size="9" fill="#aaa">w₁</text>
-      <text x="490" y="131" text-anchor="end" font-family="Inter,sans-serif" font-size="9" fill="#aaa">w₂</text>
-      <text x="490" y="169" text-anchor="end" font-family="Inter,sans-serif" font-size="9" fill="#aaa">w₃</text>
-      <text x="490" y="211" text-anchor="end" font-family="Inter,sans-serif" font-size="9" fill="#aaa">w₄</text>
-
-      <!-- Neuron circle -->
-      <circle cx="608" cy="158" r="42" fill="#fffaf5" stroke="#b85c18" stroke-width="1.8"/>
-      <text x="608" y="153" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="#b85c18">r(i)</text>
-      <text x="608" y="168" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.5" fill="#c8844a">activation</text>
-      <text x="608" y="180" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.5" fill="#c8844a">rate</text>
-
-      <!-- Output line -->
-      <line x1="650" y1="158" x2="700" y2="158" stroke="#888880" stroke-width="2" marker-end="url(#brarr)" stroke-linecap="round"/>
-      <text x="720" y="162" font-family="Inter,sans-serif" font-size="9" fill="#aaa">output</text>
-
-      <!-- r(i) zones under the neuron -->
-      <!-- bar track -->
-      <rect x="558" y="218" width="100" height="8" rx="4" fill="#f0efeb" stroke="#ddddd5" stroke-width="1"/>
-      <!-- fill -->
-      <rect x="558" y="218" width="62"  height="8" rx="4" fill="#b85c18" opacity=".35"/>
-      <!-- dot -->
-      <circle cx="620" cy="222" r="5" fill="#b85c18" opacity=".8"/>
-      <text x="608" y="243" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.5" fill="#888">r(i) tracker</text>
-      <text x="558" y="254" font-family="Inter,sans-serif" font-size="8" fill="#aaa">0</text>
-      <text x="654" y="254" text-anchor="end" font-family="Inter,sans-serif" font-size="8" fill="#aaa">1</text>
-
-      <!-- Three decision outputs -->
-      <!-- DEATH -->
-      <path d="M 570 200 C 560 232, 548 250, 535 268" stroke="#C0504D" stroke-width="1.4" stroke-dasharray="4,3" fill="none"/>
-      <rect x="498" y="269" width="74" height="17" rx="4" fill="#fdf0f0" stroke="#C0504D" stroke-width="1"/>
-      <text x="535" y="281" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" font-weight="700" fill="#C0504D">DEATH</text>
-      <!-- BIRTH -->
-      <path d="M 608 200 L 608 269" stroke="#4a9150" stroke-width="1.4" stroke-dasharray="4,3" fill="none"/>
-      <rect x="571" y="269" width="74" height="17" rx="4" fill="#f0f7f0" stroke="#4a9150" stroke-width="1"/>
-      <text x="608" y="281" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" font-weight="700" fill="#4a9150">BIRTH</text>
-      <!-- CONSOLIDATE -->
-      <path d="M 646 200 C 660 232, 672 250, 682 268" stroke="#3d55a8" stroke-width="1.4" stroke-dasharray="4,3" fill="none"/>
-      <rect x="645" y="269" width="74" height="17" rx="4" fill="#f0f2fc" stroke="#3d55a8" stroke-width="1"/>
-      <text x="682" y="281" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" font-weight="700" fill="#3d55a8">CONSOLIDATE</text>
-
-      <!-- Bridge arrows (bio -> artificial) -->
+    <svg id="brain-svg" viewBox="0 0 960 330" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <marker id="brarr" markerWidth="7" markerHeight="5" refX="5" refY="2.5" orient="auto">
-          <polygon points="0 0,7 2.5,0 5" fill="#888880"/>
-        </marker>
-        <marker id="rarr" markerWidth="6" markerHeight="5" refX="4" refY="2.5" orient="auto">
-          <polygon points="0 0,6 2.5,0 5" fill="#C0504D"/>
-        </marker>
-        <marker id="garr" markerWidth="6" markerHeight="5" refX="4" refY="2.5" orient="auto">
-          <polygon points="0 0,6 2.5,0 5" fill="#4a9150"/>
-        </marker>
-        <marker id="barr" markerWidth="6" markerHeight="5" refX="4" refY="2.5" orient="auto">
-          <polygon points="0 0,6 2.5,0 5" fill="#3d55a8"/>
-        </marker>
+        <marker id="brarr" markerWidth="7" markerHeight="5" refX="5" refY="2.5" orient="auto"><polygon points="0 0,7 2.5,0 5" fill="#888880"/></marker>
+        <marker id="rarr"  markerWidth="6" markerHeight="5" refX="4" refY="2.5" orient="auto"><polygon points="0 0,6 2.5,0 5" fill="#C0504D"/></marker>
+        <marker id="garr"  markerWidth="6" markerHeight="5" refX="4" refY="2.5" orient="auto"><polygon points="0 0,6 2.5,0 5" fill="#4a9150"/></marker>
+        <marker id="barr"  markerWidth="6" markerHeight="5" refX="4" refY="2.5" orient="auto"><polygon points="0 0,6 2.5,0 5" fill="#3d55a8"/></marker>
       </defs>
 
-      <!-- pruning -> death -->
-      <path d="M 458 114 C 471 114, 480 120, 490 125" stroke="#C0504D" stroke-width="1" fill="none" marker-end="url(#rarr)" opacity=".6"/>
-      <!-- synaptogenesis -> birth -->
-      <path d="M 458 212 C 471 210, 480 205, 490 200" stroke="#4a9150" stroke-width="1" fill="none" marker-end="url(#garr)" opacity=".7"/>
-      <!-- LTP -> consolidation -->
-      <path d="M 458 158 L 490 158" stroke="#3d55a8" stroke-width="1" fill="none" marker-end="url(#barr)" opacity=".6"/>
+      <!-- ── COLUMN LABELS ── -->
+      <text x="210" y="22" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="#888880" letter-spacing=".1em">BIOLOGICAL NEURON</text>
+      <text x="740" y="22" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="#888880" letter-spacing=".1em">METABOLIC NEURON</text>
+
+      <!-- ══════════════ BIO SIDE (x: 0–460) ══════════════ -->
+      <!-- Dendrites -->
+      <path d="M 88 148 C 72 128, 56 108, 34 86"  stroke="#bbbbb0" stroke-width="2"   fill="none" stroke-linecap="round"/>
+      <path d="M 56 108 C 44 96,  30 90,  14 78"  stroke="#bbbbb0" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+      <path d="M 72 128 C 56 123, 40 126, 22 120" stroke="#bbbbb0" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+      <path d="M 118 122 C 108 96, 102 72, 94 46" stroke="#bbbbb0" stroke-width="2"   fill="none" stroke-linecap="round"/>
+      <path d="M 102 72 C 88 64, 78 58, 66 48"   stroke="#bbbbb0" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+      <path d="M 102 72 C 110 60, 118 54, 120 40" stroke="#bbbbb0" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+      <path d="M 88 166 C 62 162, 40 154, 16 144" stroke="#bbbbb0" stroke-width="2"   fill="none" stroke-linecap="round"/>
+      <path d="M 40 154 C 30 146, 18 138,  6 132" stroke="#bbbbb0" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+      <path d="M 94 184 C 72 198, 52 212, 28 222" stroke="#bbbbb0" stroke-width="2"   fill="none" stroke-linecap="round"/>
+      <path d="M 52 212 C 40 206, 24 200, 10 192" stroke="#bbbbb0" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+      <path d="M 52 212 C 44 222, 34 232, 20 238" stroke="#bbbbb0" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+      <path d="M 118 202 C 110 226, 100 250, 92 276" stroke="#bbbbb0" stroke-width="2"   fill="none" stroke-linecap="round"/>
+      <path d="M 100 250 C 88 256,  78 260, 64 264" stroke="#bbbbb0" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+
+      <!-- Soma -->
+      <ellipse cx="158" cy="165" rx="56" ry="52" fill="#faf9f6" stroke="#bbbbb0" stroke-width="1.6"/>
+      <ellipse cx="158" cy="165" rx="22" ry="20" fill="#f0eeea" stroke="#ccccc4" stroke-width="1"/>
+      <text x="158" y="169" text-anchor="middle" font-family="Inter,sans-serif" font-size="8"   fill="#aaa">nucleus</text>
+      <text x="158" y="150" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.5" fill="#888">soma</text>
+
+      <!-- Axon + myelin -->
+      <path d="M 210 168 C 232 168, 250 164, 270 164" stroke="#888880" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <ellipse cx="282" cy="164" rx="9"  ry="5" fill="#ebe9e3" stroke="#ccccc4" stroke-width="1"/>
+      <ellipse cx="306" cy="164" rx="9"  ry="5" fill="#ebe9e3" stroke="#ccccc4" stroke-width="1"/>
+      <ellipse cx="330" cy="164" rx="9"  ry="5" fill="#ebe9e3" stroke="#ccccc4" stroke-width="1"/>
+      <line x1="270" y1="164" x2="350" y2="164" stroke="#888880" stroke-width="2" stroke-linecap="round"/>
+
+      <!-- Axon terminals + color coding -->
+      <!-- upper: pruned (red, dashed) -->
+      <path d="M 350 164 C 362 152, 370 142, 378 134" stroke="#C0504D" stroke-width="1.5" stroke-dasharray="3,2" fill="none" opacity=".75"/>
+      <circle cx="382" cy="131" r="6"   fill="#fdf0f0" stroke="#C0504D" stroke-width="1.3" opacity=".75"/>
+      <!-- middle: normal -->
+      <path d="M 350 164 C 362 164, 370 164, 380 164" stroke="#888880" stroke-width="1.5" fill="none"/>
+      <circle cx="385" cy="164" r="6.5" fill="#f5f4f0" stroke="#aaa" stroke-width="1.2"/>
+      <!-- lower: new growth (green) -->
+      <path d="M 350 164 C 362 176, 370 184, 378 194" stroke="#4a9150" stroke-width="1.5" fill="none"/>
+      <circle cx="382" cy="197" r="7"   fill="#f0f7f0" stroke="#4a9150" stroke-width="1.3"/>
+
+      <!-- Bio annotations — all left of x=460 -->
+      <!-- pruning: label above upper terminal -->
+      <line x1="382" y1="125" x2="382" y2="106" stroke="#C0504D" stroke-width=".8" stroke-dasharray="2,2" opacity=".6"/>
+      <text x="382" y="100" text-anchor="middle" font-family="Inter,sans-serif" font-size="9"   font-weight="700" fill="#C0504D">Synaptic pruning</text>
+      <text x="382" y="112" text-anchor="middle" font-family="Inter,sans-serif" font-size="8"   fill="#C0504D" opacity=".7">unused synapse removed</text>
+      <!-- LTP: label right of middle terminal -->
+      <line x1="391" y1="164" x2="420" y2="164" stroke="#3d55a8" stroke-width=".8" stroke-dasharray="2,2" opacity=".6"/>
+      <text x="424" y="160" font-family="Inter,sans-serif" font-size="9"   font-weight="700" fill="#3d55a8">Long-term</text>
+      <text x="424" y="171" font-family="Inter,sans-serif" font-size="9"   font-weight="700" fill="#3d55a8">potentiation</text>
+      <!-- synaptogenesis: label below lower terminal -->
+      <line x1="382" y1="204" x2="382" y2="222" stroke="#4a9150" stroke-width=".8" stroke-dasharray="2,2" opacity=".7"/>
+      <text x="382" y="230" text-anchor="middle" font-family="Inter,sans-serif" font-size="9"   font-weight="700" fill="#4a9150">Synaptogenesis</text>
+      <text x="382" y="241" text-anchor="middle" font-family="Inter,sans-serif" font-size="8"   fill="#4a9150" opacity=".7">new connection grows</text>
+
+      <!-- ══════════════ DIVIDER ══════════════ -->
+      <line x1="510" y1="35" x2="510" y2="300" stroke="#ddddd5" stroke-width="1" stroke-dasharray="4,4"/>
+      <!-- Bridge arrows -->
+      <path d="M 460 131 C 478 131, 492 128, 506 128" stroke="#C0504D" stroke-width="1.2" fill="none" marker-end="url(#rarr)" opacity=".65"/>
+      <path d="M 460 164 C 478 164, 492 164, 506 164" stroke="#3d55a8" stroke-width="1.2" fill="none" marker-end="url(#barr)" opacity=".65"/>
+      <path d="M 460 197 C 478 197, 492 200, 506 200" stroke="#4a9150" stroke-width="1.2" fill="none" marker-end="url(#garr)" opacity=".7"/>
+      <text x="510" y="313" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#ccc">inspires</text>
+
+      <!-- ══════════════ METABOLIC SIDE (x: 520–960) ══════════════ -->
+      <!-- Input weight lines -->
+      <line x1="530" y1="100" x2="610" y2="145" stroke="#bbbbb0" stroke-width="1.8" stroke-linecap="round"/>
+      <line x1="528" y1="138" x2="610" y2="155" stroke="#bbbbb0" stroke-width="1.8" stroke-linecap="round"/>
+      <line x1="528" y1="178" x2="610" y2="168" stroke="#bbbbb0" stroke-width="1.8" stroke-linecap="round"/>
+      <line x1="530" y1="220" x2="610" y2="180" stroke="#bbbbb0" stroke-width="1.8" stroke-linecap="round"/>
+      <text x="522" y="101" text-anchor="end" font-family="Inter,sans-serif" font-size="9" fill="#aaa">w&#x2081;</text>
+      <text x="522" y="139" text-anchor="end" font-family="Inter,sans-serif" font-size="9" fill="#aaa">w&#x2082;</text>
+      <text x="522" y="179" text-anchor="end" font-family="Inter,sans-serif" font-size="9" fill="#aaa">w&#x2083;</text>
+      <text x="522" y="221" text-anchor="end" font-family="Inter,sans-serif" font-size="9" fill="#aaa">w&#x2084;</text>
+
+      <!-- Metabolic neuron circle -->
+      <circle cx="660" cy="163" r="46" fill="#fffaf5" stroke="#b85c18" stroke-width="1.8"/>
+      <text x="660" y="157" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#b85c18">r(i)</text>
+      <text x="660" y="172" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.5" fill="#c8844a">activation</text>
+      <text x="660" y="184" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.5" fill="#c8844a">rate</text>
+
+      <!-- Output -->
+      <line x1="706" y1="163" x2="760" y2="163" stroke="#888880" stroke-width="2" marker-end="url(#brarr)" stroke-linecap="round"/>
+      <text x="768" y="167" font-family="Inter,sans-serif" font-size="9" fill="#aaa">output</text>
+
+      <!-- r(i) tracker bar -->
+      <rect x="610" y="226" width="100" height="8" rx="4" fill="#f0efeb" stroke="#ddddd5" stroke-width="1"/>
+      <rect x="610" y="226" width="62"  height="8" rx="4" fill="#b85c18" opacity=".3"/>
+      <circle cx="672" cy="230" r="5" fill="#b85c18" opacity=".8"/>
+      <text x="660" y="248" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.5" fill="#888">r(i) tracker</text>
+      <text x="610" y="260" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" fill="#aaa">0</text>
+      <text x="710" y="260" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" fill="#aaa">1</text>
+
+      <!-- Decision outputs: three labeled boxes below -->
+      <path d="M 625 209 C 616 236, 608 252, 598 272" stroke="#C0504D" stroke-width="1.4" stroke-dasharray="4,3" fill="none"/>
+      <rect x="558" y="273" width="78" height="18" rx="4" fill="#fdf0f0" stroke="#C0504D" stroke-width="1"/>
+      <text x="597" y="286" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" font-weight="700" fill="#C0504D">DEATH</text>
+
+      <path d="M 660 209 L 660 273" stroke="#4a9150" stroke-width="1.4" stroke-dasharray="4,3" fill="none"/>
+      <rect x="621" y="273" width="78" height="18" rx="4" fill="#f0f7f0" stroke="#4a9150" stroke-width="1"/>
+      <text x="660" y="286" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" font-weight="700" fill="#4a9150">BIRTH</text>
+
+      <path d="M 695 209 C 704 236, 712 252, 720 272" stroke="#3d55a8" stroke-width="1.4" stroke-dasharray="4,3" fill="none"/>
+      <rect x="683" y="273" width="78" height="18" rx="4" fill="#f0f2fc" stroke="#3d55a8" stroke-width="1"/>
+      <text x="722" y="286" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" font-weight="700" fill="#3d55a8">CONSOLIDATE</text>
     </svg>
     <p class="brain-caption">Each biological process maps directly to one metabolic decision. The same activation rate r(i) drives all three.</p>
   </div>
@@ -725,11 +702,47 @@ footer strong { color: var(--muted); }
   <div class="sec-label">Prior Work</div>
   <div class="sec-title">References</div>
   <ul class="refs">
-    <li data-n="[1]">Han, S., Pool, J., Tran, J., &amp; Dally, W. (2015). Learning both weights and connections for efficient neural network. <em>NeurIPS 2015.</em></li>
-    <li data-n="[2]">Kirkpatrick, J., et al. (2017). Overcoming catastrophic forgetting in neural networks. <em>PNAS 114(13).</em></li>
-    <li data-n="[3]">Yoon, J., Yang, E., Lee, J., &amp; Hwang, S. J. (2018). Lifelong learning with dynamically expandable networks. <em>ICLR 2018.</em></li>
-    <li data-n="[4]">Evci, U., Gale, T., Menick, J., Castro, P. S., &amp; Elsen, E. (2020). Rigging the lottery: Making all tickets winners. <em>ICML 2020.</em></li>
-    <li data-n="[5]">McCloskey, M., &amp; Cohen, N. J. (1989). Catastrophic interference in connectionist networks: The sequential learning problem. <em>Psychology of Learning and Motivation, 24.</em></li>
+    <li data-n="[1]">
+      <span class="ref-title">Learning both weights and connections for efficient neural networks</span>
+      <span class="ref-source">Han, Pool, Tran, Dally &mdash; NeurIPS 2015</span>
+      <a class="ref-url" href="https://arxiv.org/abs/1506.02626" target="_blank" rel="noopener">arxiv.org/abs/1506.02626</a>
+      <span class="ref-key">Introduced magnitude-based pruning: train fully, remove low-magnitude weights, retrain. Uses a global importance criterion and only ever removes parameters. Requires a separate pruning and fine-tuning phase rather than acting continuously during training.</span>
+    </li>
+    <li data-n="[2]">
+      <span class="ref-title">SNIP: Single shot network pruning based on connection sensitivity</span>
+      <span class="ref-source">Lee, Ajanthan, Torr &mdash; ICLR 2019</span>
+      <a class="ref-url" href="https://arxiv.org/abs/1810.02340" target="_blank" rel="noopener">arxiv.org/abs/1810.02340</a>
+      <span class="ref-key">Prunes a network at initialization using a single global gradient-based sensitivity score, before any training begins. Like other pruning methods, this is a one-time, global decision rather than an ongoing local process.</span>
+    </li>
+    <li data-n="[3]">
+      <span class="ref-title">DARTS: Differentiable architecture search</span>
+      <span class="ref-source">Liu, Simonyan, Yang &mdash; ICLR 2019</span>
+      <a class="ref-url" href="https://arxiv.org/abs/1806.09055" target="_blank" rel="noopener">arxiv.org/abs/1806.09055</a>
+      <span class="ref-key">Searches for a good architecture by treating the choice of operations as continuous and differentiable, optimized using a separate outer validation loop. Architecture search here is a distinct phase from weight training, not something that happens locally and continuously during a single run.</span>
+    </li>
+    <li data-n="[4]">
+      <span class="ref-title">Overcoming catastrophic forgetting in neural networks</span>
+      <span class="ref-source">Kirkpatrick et al. &mdash; PNAS 114(13), 2017</span>
+      <a class="ref-url" href="https://arxiv.org/abs/1612.00796" target="_blank" rel="noopener">arxiv.org/abs/1612.00796</a>
+      <span class="ref-key">Introduced Elastic Weight Consolidation (EWC), protecting important parameters using a penalty weighted by the Fisher information matrix. Highly effective, but requires storing extra information proportional to the number of parameters for every completed task, which becomes expensive as more tasks are learned.</span>
+    </li>
+    <li data-n="[5]">
+      <span class="ref-title">Rigging the lottery: Making all tickets winners</span>
+      <span class="ref-source">Evci, Gale, Menick, Castro, Elsen &mdash; ICML 2020</span>
+      <a class="ref-url" href="https://arxiv.org/abs/1911.11134" target="_blank" rel="noopener">arxiv.org/abs/1911.11134</a>
+      <span class="ref-key">RigL: a dynamic sparse training method that periodically removes low-magnitude connections and grows new ones at high-gradient locations on a fixed schedule. The total number of neurons never changes; only which connections between them are active.</span>
+    </li>
+    <li data-n="[6]">
+      <span class="ref-title">Lifelong learning with dynamically expandable networks</span>
+      <span class="ref-source">Yoon, Yang, Lee, Hwang &mdash; ICLR 2018</span>
+      <span class="ref-key">Adds new neurons when a new task arrives, but requires being explicitly told when task boundaries occur (a task oracle), and uses a global measure of task performance to decide how much to grow rather than a per-neuron local signal.</span>
+    </li>
+    <li data-n="[7]">
+      <span class="ref-title">Catastrophic interference in connectionist networks: The sequential learning problem</span>
+      <span class="ref-source">McCloskey &amp; Cohen &mdash; Psychology of Learning and Motivation, 24, 1989</span>
+      <a class="ref-url" href="https://www.sciencedirect.com/science/chapter/bookseries/abs/pii/S0079742108605368" target="_blank" rel="noopener">sciencedirect.com &rarr;</a>
+      <span class="ref-key">The original description of catastrophic forgetting: learning a new task can sharply overwrite knowledge of a previous one because the network has no structural way to keep the two pieces of knowledge separate. This paper frames the core problem our project responds to.</span>
+    </li>
   </ul>
 </div>
 </div>
